@@ -1,0 +1,63 @@
+{
+  "name": "copilot-token-monitor",
+  "version": "1.0.0",
+  "packageManager": "pnpm@11.0.0",
+  "description": "GitHub Copilot Token 用量监控和费用估算 OpenCode 插件",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "copilot-token-monitor": "./dist/bin/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tui": {
+      "types": "./dist/tui.d.ts",
+      "default": "./dist/tui.tsx"
+    }
+  },
+  "oc-plugin": ["server", "tui"],
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc && rm -f dist/tui.jsx dist/tui.jsx.map && cp src/tui.tsx dist/tui.tsx",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsc --watch",
+    "cli": "node --import tsx src/bin/cli.ts"
+  },
+  "keywords": [
+    "opencode",
+    "plugin",
+    "copilot",
+    "token",
+    "monitor",
+    "credits"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@opencode-ai/plugin": "^1.4.3",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0",
+    "tsx": "^4.19.0"
+  },
+  "dependencies": {
+    "@opentui/solid": "^0.3.1",
+    "better-sqlite3": "^11.9.0",
+    "solid-js": "^1.9.0",
+    "xdg-basedir": "^5.1.0"
+  },
+  "peerDependencies": {
+    "@opencode-ai/plugin": "^1.4.3"
+  },
+  "peerDependenciesMeta": {
+    "@opencode-ai/plugin": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
